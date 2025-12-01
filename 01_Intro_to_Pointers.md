@@ -154,7 +154,6 @@ int main(){
     printf("\nValue of c = %u", *cc);
     printf("\nValue of i = %u", *ii);
     printf("\nValue of f = %u", *ff);
-
 }
 ```
 
@@ -377,8 +376,8 @@ int main(){
 ```
 
 ```bash
-1741731500 1741731500 1741731500
-4202509 0 0 0
+4291786508 4291786508 4291786508
+7.999999 4202509 0 0
 ```
 
 - Don't use printf() to truncate a float value to an integer using %d.
@@ -409,12 +408,15 @@ int main(){
     printf("c = %u", c);
 }
 ```
+
 - gives:
+
 ```bash
 c = 1992063624
 ```
 
 ### Program 15 v2
+
 ```c
 #include <stdio.h>
 
@@ -438,6 +440,7 @@ value at c = 10
 ```
 
 ### Program 15 v3
+
 ```c
 #include <stdio.h>
 
@@ -455,7 +458,323 @@ int main(){
 ```
 
 - gives:
+
 ```bash
 c = 2306148580
 value at c = 32767
 ```
+
+### Program 16
+
+```c
+float* jamboree (float* r){
+    r = r + 1;
+    return r;
+}
+
+int main(){
+    float* jamboree(float*);
+    float p = 23.5, *q;
+    q = &p;
+    printf("\nq before call = %u", q);
+    q = jamboree(&p);
+    printf("\nq after call = %u", q);
+}
+```
+
+```bash
+q before call = 385233780
+q after call = 385233784
+```
+
+---
+
+# Answer the following:
+
+1. Can you write another expression which does the same job as ++\*ptr;
+
+> `(*ptr)++`
+
+2. Are the expressions `*ptr++` and `++*ptr` same?
+
+> No. `*ptr++` increments the pointer and not the value pointed by it, whereas, `++*ptr` increments the value being pointed to by `ptr`.
+
+3. Where can pointers can be used?
+
+> Accessing array or string elements, dynamic memory allocation, call by reference, implementing linked list, trees, graphs and many other data structures.
+
+4. Would the following program give a compilation error?
+
+```c
+int main(){
+    float i = 10, *j;
+    void *k;
+    k = &i;
+    j = k;
+    printf("\n%f", *j);
+}
+```
+
+> No. Here no typecasting is required while assigning the value to and from `k` because conversions are applied automatically when other pointer types are assigned to and from `void*`.
+
+5. Would the program compile?
+
+```c
+int main(){
+    int a = 10, *j;
+    void* k;
+    j = k = &a;
+    j++;
+    k++;
+    printf("\n%u %u", j, k);
+}
+```
+
+> Yes, it would.
+
+```bash
+2554650544 2554650541
+```
+
+6. Would the prgm give any compilation error?
+
+```c
+#include <stdio.h>
+
+int main(){
+    int* p1, i = 25;
+    void* p2;
+    p1 = &i;
+    p2 = &i;
+    p1 = p2;
+    p2 = p1;
+    return 0;
+}
+```
+
+> No
+
+7. Would the prgm compile?
+
+```c
+#include <stdio.h>
+
+int main(){
+    float* p1, i = 25.50;
+    char* p2;
+    p1 = &i;
+    p2 = &i;
+    return 0;
+}
+```
+> No. error: assignment to ‘char *’ from incompatible pointer type ‘float *’ [-Wincompatible-pointer-types]
+
+8. What is a null pointer?
+> C defines a special pointer value that is guaranteed not to point to any object or function of that type.
+
+9. What is the difference between a null pointer, a NULL macro, the ASCII NULL character and null string?
+> A null pointer is a pointer, which doesn't point anywhere. `int* p = NULL;` Dereferencing it will lead to undefined behavior (segmentation fault).
+> A NULL macro is used to represent the null pointer in source code. It has a value (void*(0)) associated with it. In C++, it is 0.
+> The ASCII NULL character has all its bits as 0 but doesn't have any relationship with the null pointer. The character with value 0, used as string terminator in C-style strings. `char c = '\0';`. `char s[] = "abc";` is stored as 'a' 'b' 'c' '\0'
+> The null string is just another name for an empty string "".
+
+10. In which header file is the NULL macro defined.
+> In files "stdio.h" and "stddef.h".
+
+11. Is a NULL pointer same as an uninitialized pointer?
+> No
+
+12. What does error "NULL Pointer Assignment" mean and what causes this error?
+> Refers to a runtime error that occurs when a program attempts to write data to a memory location pointed to by a null pointer.
+> Causes: Dereferencing an uninitialized pointer, dereferencing a NULL pointer, memory allocation failure and using a dangling pointer.
+
+13. What do the following declarations stand for?
+```c
+int ***i;
+float **j;
+char ****k;
+
+void f(int*, char*);
+float* f(float*, float**);
+int** h(float*, char**);
+```
+> `i` is a pointer to a pointer to a pointer to an int.
+> `j` is a pointer to a pointer to a float.
+> `k` is a pointer to a pointer to a pointer to a pointer to a char.
+> `f` is a function which receives an `int` pointer and a `char` pointer and returns nothing.
+> `g` is a function which receives a `float` pointer and a pointer to a `float` pointer and in turns returns a float pointer.
+> `h` is a function which receives a `float` pointer and a pointer to a `char` pointer and in turn returns a pointer to an `int` pointer.
+
+---
+
+# Exercise
+
+### Program 1
+
+```c
+int main(){
+    int a, *b, **c, ***d, ****e;
+    a = 10;
+    b = &a;
+    c = &b;
+    d = &c;
+    e = &d;
+    printf("a = %d b = %u c = %u d = %u e = %u\n", a, b, c, d, e);
+    printf("%d %d %d", a, a+*b, **c + ***d + ****e);
+}
+```
+
+```bash
+a = 10 b = 733459924 c = 733459912 d = 733459904 e = 733459896
+10 20 30
+```
+
+### Program 2
+
+```c
+int main(){
+    char c = 'Z', *cc = &c;
+    int i = 15;
+    long l = 7777;
+    float f = 3.14;
+    printf("\nc = %c cc = %u", *cc, cc);
+    printf("\ni = %d cc = %u", *cc, cc);
+    printf("\nl = %ld cc = %u", *cc, cc);
+    printf("\nf = %f cc = %u", *cc, cc);
+}
+```
+
+```bash
+c = Z cc = 1927163283
+i = 90 cc = 1927163283
+l = 90 cc = 1927163283
+f = 0.000000 cc = 90
+```
+
+### Program 3
+```c
+int power(int** ptr){
+    int b;
+    b = **ptr * **ptr;
+    return b;
+}
+
+int main(){
+    int a = 5, *aa = &a;
+    a = power(&aa);
+    printf("%d", a);
+}
+```
+
+### Program 4
+```c
+int main(){
+    char *c = 4000;
+    int *i = 4000;
+    long *l = 4000;
+    float *f = 4000;
+    double *d = 4000;
+    printf("c=%u, c+1=%u", c, c+1);
+    printf("i=%u, i+1=%u", i, i+1);
+    printf("l=%u, l+1=%u", l, l+1);
+    printf("f=%u, f+1=%u", f, f+1);
+    printf("d=%u, d+1=%u", d, d+1);
+}
+```
+
+```bash
+c=4000, c+1=4001
+i=4000, i+1=4004
+l=4000, l+1=4008
+f=4000, f+1=4004
+d=4000, d+1=4008
+```
+
+### Program 5
+```c
+int main(){
+    int i = 10, j = 20, diff;
+    diff = &j - &i;
+    printf("Address of i = %u, Address of j = %u\n", &i, &j);
+    printf("Difference of addresses of i and j is %d\n", diff);
+}
+```
+
+```bash
+Address of i = 40176488, Address of j = 40176484
+Difference of addresses of i and j is -1
+```
+
+### Program 6
+
+```c
+int main(){
+    int *i, *j;
+    j = i * 2;
+    printf("j = %u", j);
+}
+```
+
+```bash
+error: invalid operands of types 'int*' and 'int' to binary 'operator*'
+``` 
+
+### Program 7
+
+```c
+int main(){
+    int i = 10;
+    printf("\nValue of i = %d Address of i = %u", i, &i);
+    &i = 7300;
+    printf("\nNew Value of i = %d New Address of i = %u", i, &i);
+}
+```
+
+```bash
+ERROR!
+/tmp/8gSbjzIxNn/main.cpp: In function 'int main()':
+/tmp/8gSbjzIxNn/main.cpp:7:5: error: lvalue required as left operand of assignment
+    7 |     &i = 7300;
+      |     ^~
+```
+
+### Program 8
+
+```c
+float a = 3.14;
+float **z;
+float **y;
+float ***x;
+float ****v;
+float ****w;
+
+float**** fun2(float *** x)
+{
+    w = &x;
+    return w;
+}
+
+float** fun1(float *z){
+    y = &z;
+    v = fun2(&y);
+    return **v;
+}
+
+int main(){
+    z = fun1(&a);
+    printf("%u %f", z, **z);
+}
+```
+
+```bash
+1524770440 3.140000
+```
+
+---
+# State True of False
+
+- Multiplication of a pointer and an `unsigned` integer is allowed. `False`
+- Address of a `float` can be assigned to a `char` pointer. `True, by type casting.`
+- A `float` pointer always contains a whole number. `True`
+
+- A pointer `p` contains address of a pointer to a pointer to an integer pointer. To reach the integer value, we should use `****p`. `True`
